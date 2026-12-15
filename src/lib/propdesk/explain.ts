@@ -1,5 +1,5 @@
 import { firmList, getFirm } from "./engine";
-import { RULES_AS_OF, firstPayout, plansFor } from "./plans";
+import { firstPayout, plansFor, rulesAsOf } from "./plans";
 import { firmValue } from "./value";
 import { stamp } from "./payouts";
 import type { Firm } from "./types";
@@ -62,7 +62,7 @@ function card(
     mistake,
     source: "Packed desk notes + official site. Confirm the live terms.",
     sourceUrl: value.terms,
-    verified: stamp(RULES_AS_OF) || RULES_AS_OF,
+    verified: stamp(rulesAsOf(firm.id)) || rulesAsOf(firm.id),
     trust: trustFor(`${short} ${official}`),
   };
 }

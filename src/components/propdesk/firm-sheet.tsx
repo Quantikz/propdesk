@@ -6,7 +6,7 @@ import { catalogOverlay } from "@/lib/propdesk/catalog-cache";
 import { getFirm, hasFirm } from "@/lib/propdesk/engine";
 import { explainFirm, type RuleTopic } from "@/lib/propdesk/explain";
 import { faqItems } from "@/lib/propdesk/faq";
-import { RULES_AS_OF, firstPayout, plansFor } from "@/lib/propdesk/plans";
+import { firstPayout, plansFor, rulesAsOf } from "@/lib/propdesk/plans";
 import { stamp } from "@/lib/propdesk/payouts";
 import { useDeskStore } from "@/lib/propdesk/store";
 import { firmValue } from "@/lib/propdesk/value";
@@ -58,7 +58,7 @@ function FirmSheetBody() {
   const plans = plansFor(firm.id);
   const fp = firstPayout(firm.id);
   const value = firmValue(firm.id);
-  const rulesAt = stamp(RULES_AS_OF);
+  const rulesAt = stamp(rulesAsOf(firm.id));
   const explained = explainFirm(firm.id);
   const faqs = faqItems(firm.id);
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("sheet");

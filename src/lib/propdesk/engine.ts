@@ -97,7 +97,7 @@ export function buildCase(
     : "  (trader will attach screenshots to the email)";
   const body = `SUBJECT: Formal review request — ${firm.name} account ${accountId || "[missing]"} [${id}]
 
-To: ${firm.supportEmail}
+To: ${firm.supportEmail || `the contact form on ${firm.portal}`}
 From / reply-to: ${email}
 CC: ${email}
 

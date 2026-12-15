@@ -2,6 +2,7 @@ import type { Sql } from "@/lib/db";
 import { faqItems } from "./faq";
 import { FIRST, PLANS } from "./plans";
 import { KB } from "./knowledge";
+import { TOP_FOREX_HELP_HOSTS } from "./firms-forex-top";
 import { PFM_FIRM, pjUrl } from "./payouts";
 import { orderFirmIds } from "./engine";
 import type { CatalogPayload, FirmLink } from "./catalog-cache";
@@ -19,7 +20,7 @@ const HELP_HOSTS: Record<string, string[]> = {
   fundingpips: ["fundingpips.com", "www.fundingpips.com"],
   e8: ["e8markets.com", "www.e8markets.com"],
   instant: ["instantfunding.io", "www.instantfunding.io"],
-  acg: ["alphacapitalgroup.uk", "www.alphacapitalgroup.uk"],
+  acg: ["alphacapitalgroup.uk", "www.alphacapitalgroup.uk"],  ...TOP_FOREX_HELP_HOSTS,
 };
 
 function portalHost(url: string) {
@@ -30,15 +31,26 @@ function portalHost(url: string) {
   }
 }
 
+/**
+ * Copy each packed (KB) firm into the catalog once. A firm already copied is never
+ * re-added, so an admin delete sticks, and a firm added to the KB later still
+ * reaches a database that was seeded before it existed.
+ */
 async function ensureSeed(sql: Sql) {
-  const count = await sql<{ n: number }>`select count(*)::int as n from firms`;
-  if ((count[0]?.n ?? 0) > 0) return;
+  const done = new Set(
+    (await sql<{ firm_id: string }>`select firm_id from seeded_firms`).map((r) => r.firm_id),
+  );
+  const ordered = orderFirmIds(Object.keys(KB.firms));
+  const todo = ordered.filter((id) => !done.has(id));
+  if (!todo.length) return;
 
-  const firms = orderFirmIds(Object.keys(KB.firms)).map((id) => KB.firms[id]);
-  for (let i = 0; i < firms.length; i++) {
-    const f = firms[i];
-    const rank = f.id === "goat" ? 0 : i + 1;
-    await sql`
+  const top = await sql<{ n: number | null }>`select max(sort_rank)::int as n from firms where sort_rank < 100`;
+  let nextRank = (top[0]?.n ?? 0) + 1;
+
+  for (const id of todo) {
+    const f = KB.firms[id];
+    const rank = f.id === "goat" ? 0 : nextRank++;
+    const inserted = await sql<{ id: string }>`
       insert into firms (
         id, name, short, color, support_email, portal, models, platforms,
         profit_split, payout_cycle, payout_sla_days, max_account, drawdown,
@@ -50,7 +62,13 @@ async function ensureSeed(sql: Sql) {
         ${f.drawdown}, ${f.consistency}, ${f.news}, ${f.ea}, ${f.kyc}, ${f.notes}, ${rank}
       )
       on conflict (id) do nothing
+      returning id
     `;
+    // An admin already added a firm with this id: keep theirs, just mark it seen.
+    if (!inserted.length) {
+      await sql`insert into seeded_firms (firm_id) values (${f.id}) on conflict (firm_id) do nothing`;
+      continue;
+    }
 
     const links: FirmLink[] = [
       { kind: "portal", title: "Official site", url: f.portal },
@@ -106,6 +124,7 @@ async function ensureSeed(sql: Sql) {
         on conflict (firm_id) do nothing
       `;
     }
+    await sql`insert into seeded_firms (firm_id) values (${f.id}) on conflict (firm_id) do nothing`;
   }
 }
 

@@ -2,6 +2,7 @@
    Facts are synthesized from publicly documented 2025–2026 program patterns.
    Always treat a firm's own current rulebook as source of truth. */
 
+import { TOP_FOREX_FIRMS } from "./firms-forex-top";
 import type { KnowledgeBase } from "./types";
 
 export const KB: KnowledgeBase = {
@@ -147,6 +148,7 @@ export const KB: KnowledgeBase = {
       ea: "Restricted classes apply", kyc: "Required before payout",
       notes: "You pay for skipping the challenge. Instant books usually have stricter consistency and payout caps early on.",
     },
+    ...TOP_FOREX_FIRMS,
   },
 
   topics: [
