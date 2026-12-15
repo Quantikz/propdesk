@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "@tanstack/react-router";
 import { FirmLogo } from "@/components/propdesk/firm-logo";
 import { RuleCard } from "@/components/propdesk/rule-card";
+import { catalogOverlay } from "@/lib/propdesk/catalog-cache";
 import { getFirm, hasFirm } from "@/lib/propdesk/engine";
 import { explainFirm, type RuleTopic } from "@/lib/propdesk/explain";
 import { faqItems } from "@/lib/propdesk/faq";
@@ -22,6 +23,33 @@ const TABS: { id: RuleTopic | "faq" | "sheet"; label: string }[] = [
 ];
 
 export function FirmSheet() {
+  const params = useParams({ strict: false }) as { firmId?: string };
+  if (params.firmId && !hasFirm(params.firmId)) return <FirmMissing loading={!catalogOverlay()} />;
+  return <FirmSheetBody />;
+}
+
+function FirmMissing({ loading }: { loading: boolean }) {
+  return (
+    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+      <div className="mx-auto w-full max-w-3xl px-4 py-10 desk:px-8">
+        {loading ? (
+          <p className="text-sm text-muted">Loading firm…</p>
+        ) : (
+          <>
+            <p className="font-display text-[11px] tracking-[0.14em] text-dim uppercase">Firm sheet</p>
+            <h1 className="mt-1 font-display text-3xl font-bold tracking-tight">Firm not found</h1>
+            <p className="mt-2 text-sm text-muted">PropDesk doesn't cover this firm yet.</p>
+            <Link to="/firms" className="mt-4 inline-block text-sm font-semibold underline">
+              See all firms
+            </Link>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function FirmSheetBody() {
   const params = useParams({ strict: false }) as { firmId?: string };
   const storeFirm = useDeskStore((s) => s.firmId);
   const setFirm = useDeskStore((s) => s.setFirm);

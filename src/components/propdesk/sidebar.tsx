@@ -13,7 +13,7 @@ function NavLink({
   onNavigate,
   children,
 }: {
-  to: "/" | "/desk" | "/ask" | "/compare" | "/payouts" | "/rules" | "/firms";
+  to: "/" | "/desk" | "/ask" | "/compare" | "/payouts" | "/rules" | "/firms" | "/tools";
   active: boolean;
   onNavigate?: () => void;
   children: ReactNode;
