@@ -29,6 +29,7 @@ export const RULES_AS_OF = "2026-09-21T12:00:00Z";
 const RULES_AS_OF_BY_FIRM: Record<string, string> = Object.fromEntries([
   ...Object.keys(TOP_FOREX_PLANS).map((id) => [id, TOP_FOREX_AS_OF]),
   ...Object.keys(MORE_FOREX_PLANS).map((id) => [id, MORE_FOREX_AS_OF]),
+  ["fundingpips", MORE_FOREX_AS_OF],
 ]);
 
 export function rulesAsOf(firmId: string): string {
@@ -51,9 +52,13 @@ export const PLANS: Record<string, Plan[]> = {
     { kind: "scale", name: "Bootcamp", target: "Program PDF", daily: "Program PDF", max: "Program PDF", note: "Longer path, lower ticket." },
   ],
   fundingpips: [
-    { kind: "1-step", name: "1-Step", target: "Single target", daily: "Plan card", max: "Plan card", note: "Rules are not the 2-Step book." },
-    { kind: "2-step", name: "2-Step", target: "Two phases", daily: "Plan card", max: "Plan card", note: "Usually more headroom than 1-Step." },
-    { kind: "instant", name: "Zero / instant-style", target: "When offered", daily: "Tighter", max: "Tighter", note: "Only if that SKU is live on your dashboard." },
+    { kind: "2-step", name: "2-Step Standard", target: "8% then 5%", daily: "5%", max: "10% static", note: "Payout cycle picked at checkout: weekly 60%, bi-weekly 80%, on demand 100%." },
+    { kind: "2-step", name: "2-Step Pro", target: "6% then 6%", daily: "3%", max: "6% static", note: "Weekly 80%, or on demand 100% with the 35% rule." },
+    { kind: "2-step", name: "2-Step Flex", target: "10% then 8%", daily: "4%", max: "12% static", note: "95% split after 3 profitable days of 0.5%." },
+    { kind: "2-step", name: "2-Step Lite", target: "6% then 3%", daily: "1%", max: "2% static", note: "Daily payouts. Very little room." },
+    { kind: "1-step", name: "1-Step Flex", target: "12%", daily: "3%", max: "12% static", note: "No minimum days." },
+    { kind: "1-step", name: "1-Step Lite", target: "6%", daily: "1%", max: "2% static", note: "Daily payouts. Very little room." },
+    { kind: "instant", name: "Zero", target: "7 profitable days of 0.25% per 30 days", daily: "3%", max: "5% trailing equity", note: "15% consistency. No weekend holding." },
   ],
   e8: [
     { kind: "2-step", name: "E8 Evaluation", target: "Plan card", daily: "EOD vs equity — screenshot it", max: "Plan card", note: "Drawdown definition is the usual dispute." },
@@ -103,11 +108,11 @@ export const FIRST: Record<string, FirstPayout> = {
     request: "After the first cycle (often bi-weekly). KYC first.",
   },
   fundingpips: {
-    kyc: "Required before first payout.",
-    minDays: "Plan card. 1-Step ≠ 2-Step.",
-    consistency: "Appears on some types. Parked payouts are usually this.",
-    news: "Model-specific.",
-    request: "KYC, min days, consistency if listed, then weekly/24h as the card says.",
+    kyc: "Required.",
+    minDays: "Funded: none, but on-demand payouts need 7 profitable days of 0.5%. Zero: 7 profitable days of 0.25% per 30 days.",
+    consistency: "Zero 15%. 35% if you chose on-demand payouts.",
+    news: "Funded 5 minutes either side; Zero 10 minutes and a hard breach.",
+    request: "On the cycle you bought. Minimum 1% of the starting balance, paid in 1 to 3 working days.",
   },
   e8: {
     kyc: "Required.",
