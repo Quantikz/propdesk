@@ -91,16 +91,16 @@ export function HomeLanding() {
           </div>
         </form>
         <div className="mt-3 flex flex-wrap gap-2">
-          {QUESTIONS.map((text, i) => (
-              <button type="button" onClick={() => void ask(text)} className="pd-lift min-h-11 rounded-md border border-line px-3 text-left text-sm text-muted hover:bg-hover hover:text-fg">
+          {QUESTIONS.map((text) => (
+              <button key={text} type="button" onClick={() => void ask(text)} className="pd-lift min-h-11 rounded-md border border-line px-3 text-left text-sm text-muted hover:bg-hover hover:text-fg">
                 {text}
               </button>
           ))}
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {libraryTopics().map((card, i) => (
-              <Link to={card.href} className="pd-lift block min-h-11 rounded-md border border-line bg-elev px-3 py-3 hover:bg-hover">
+          {libraryTopics().map((card) => (
+              <Link key={`${card.href}-${card.title}`} to={card.href} className="pd-lift block min-h-11 rounded-md border border-line bg-elev px-3 py-3 hover:bg-hover">
               <span className="block font-display text-sm font-semibold">{card.title}</span>
               <span className="mt-1 block text-xs text-muted">{card.blurb}</span>
               </Link>
@@ -114,8 +114,8 @@ export function HomeLanding() {
           <input id="firm-filter" value={firmQ} onChange={(e) => setFirmQ(e.target.value)} placeholder="Find a firm" className="h-11 w-full rounded-md border border-line bg-elev px-3 text-sm" />
         </label>
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {shown.map((f, i) => (
-              <Link to="/firm/$firmId" params={{ firmId: f.id }} onClick={() => setFirm(f.id)} className="pd-lift flex min-h-11 items-center gap-3 rounded-md border border-line bg-elev px-3 py-3 hover:bg-hover">
+          {shown.map((f) => (
+              <Link key={f.id} to="/firm/$firmId" params={{ firmId: f.id }} onClick={() => setFirm(f.id)} className="pd-lift flex min-h-11 items-center gap-3 rounded-md border border-line bg-elev px-3 py-3 hover:bg-hover">
               <FirmLogo firm={f} size={36} />
               <span className="min-w-0">
                 <span className="block truncate font-display text-sm font-semibold">{f.name}</span>
@@ -129,8 +129,8 @@ export function HomeLanding() {
         <h2 className="mt-12 font-display text-xl font-bold tracking-tight">Important rules</h2>
         <p className="mt-1 text-sm text-muted">These differ by firm, by account type, and between the challenge and the funded account.</p>
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {RULES.map((rule, i) => (
-              <Link to="/rules" hash={rule.id} className="pd-lift block min-h-11 rounded-md border border-line bg-elev px-3 py-3">
+          {RULES.map((rule) => (
+              <Link key={rule.id} to="/rules" hash={rule.id} className="pd-lift block min-h-11 rounded-md border border-line bg-elev px-3 py-3">
               <span className="block font-display text-sm font-semibold">{rule.title}</span>
               <span className="mt-1 block text-xs text-muted">{rule.example}</span>
               </Link>

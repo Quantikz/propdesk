@@ -36,16 +36,18 @@ function PayoutMath() {
       <p className="font-display text-[11px] tracking-[0.12em] text-dim uppercase">One cycle</p>
       <p className="mt-1 text-xs text-dim">Split, fee, and a best-day consistency check. Not a ranking.</p>
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
-        {[
-          ["Profit", profit, setProfit],
-          ["Split %", split, setSplit],
-          ["Fee", fee, setFee],
-          ["Best day", best, setBest],
-          ["Cap %", cap, setCap],
-        ].map(([label, value, set]) => (
-          <label key={String(label)} className="text-xs text-dim">
+        {(
+          [
+            ["Profit", profit, setProfit],
+            ["Split %", split, setSplit],
+            ["Fee", fee, setFee],
+            ["Best day", best, setBest],
+            ["Cap %", cap, setCap],
+          ] as [string, string, (v: string) => void][]
+        ).map(([label, value, set]) => (
+          <label key={label} className="text-xs text-dim">
             {label}
-            <input value={String(value)} onChange={(e) => (set as (v: string) => void)(e.target.value)} className="mt-1 w-full rounded-md border border-line bg-bg px-2 py-1 text-sm text-fg" />
+            <input value={value} onChange={(e) => set(e.target.value)} className="mt-1 w-full rounded-md border border-line bg-bg px-2 py-1 text-sm text-fg" />
           </label>
         ))}
       </div>

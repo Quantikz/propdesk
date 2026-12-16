@@ -60,13 +60,25 @@ export function officialSources(cat: CatalogPayload, ids: string[]): Source[] {
     .map((f) => ({ url: f.portal, title: hostOf(f.portal) || f.name }));
 }
 
+/** Same page, written two ways (trailing slash, www, #hash) counts once. */
+export function sourceKey(url: string) {
+  try {
+    const u = new URL(url);
+    const path = u.pathname.replace(/\/+$/, "");
+    return `${u.hostname.replace(/^www\./, "").toLowerCase()}${path}${u.search}`;
+  } catch {
+    return url.trim().replace(/\/+$/, "").toLowerCase();
+  }
+}
+
 export function filterSources(raw: Source[], allowed: Set<string>, official: Source[]): Source[] {
   const out = new Map<string, Source>();
-  for (const s of official) out.set(s.url, s);
+  for (const s of official) if (!out.has(sourceKey(s.url))) out.set(sourceKey(s.url), s);
   for (const s of raw) {
     const h = hostOf(s.url);
     if (!hostAllowed(h, allowed)) continue;
-    if (!out.has(s.url)) out.set(s.url, { url: s.url, title: s.title || h });
+    const key = sourceKey(s.url);
+    if (!out.has(key)) out.set(key, { url: s.url, title: s.title || h });
   }
   return [...out.values()].slice(0, 6);
 }

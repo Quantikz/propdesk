@@ -1,4 +1,5 @@
 import { getFirm } from "./engine";
+import { TOP_FOREX_VALUE } from "./firms-forex-top";
 
 export type FirmValue = {
   fee: string;
@@ -67,7 +68,7 @@ export const VALUE: Record<string, FirmValue> = {
     reset: "New instant account. Early payout caps still apply.",
     timeToFunded: "Instant funded on purchase. First payout still needs days + consistency.",
     terms: "https://instantfunding.io",
-  },
+  },  ...TOP_FOREX_VALUE,
 };
 
 export function firmValue(id: string): FirmValue {

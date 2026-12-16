@@ -10,17 +10,39 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminafecRouteImport } from './routes/adminafec'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as CompareRouteImport } from './routes/compare'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CorrectionsRouteImport } from './routes/corrections'
 import { Route as DeskRouteImport } from './routes/desk'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as FirmsRouteImport } from './routes/firms'
+import { Route as ForpropfirmsRouteImport } from './routes/forpropfirms'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PayoutsRouteImport } from './routes/payouts'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PropfirmsRouteImport } from './routes/propfirms'
 import { Route as RulesRouteImport } from './routes/rules'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as FirmFirmIdRouteImport } from './routes/firm.$firmId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminafecRoute = AdminafecRouteImport.update({
+  id: '/adminafec',
+  path: '/adminafec',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AskRoute = AskRouteImport.update({
@@ -33,9 +55,24 @@ const CompareRoute = CompareRouteImport.update({
   path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CorrectionsRoute = CorrectionsRouteImport.update({
+  id: '/corrections',
+  path: '/corrections',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DeskRoute = DeskRouteImport.update({
   id: '/desk',
   path: '/desk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FirmsRoute = FirmsRouteImport.update({
@@ -43,14 +80,49 @@ const FirmsRoute = FirmsRouteImport.update({
   path: '/firms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForpropfirmsRoute = ForpropfirmsRouteImport.update({
+  id: '/forpropfirms',
+  path: '/forpropfirms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PayoutsRoute = PayoutsRouteImport.update({
   id: '/payouts',
   path: '/payouts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropfirmsRoute = PropfirmsRouteImport.update({
+  id: '/propfirms',
+  path: '/propfirms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RulesRoute = RulesRouteImport.update({
   id: '/rules',
   path: '/rules',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FirmFirmIdRoute = FirmFirmIdRouteImport.update({
@@ -61,76 +133,160 @@ const FirmFirmIdRoute = FirmFirmIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/adminafec': typeof AdminafecRoute
   '/ask': typeof AskRoute
   '/compare': typeof CompareRoute
+  '/contact': typeof ContactRoute
+  '/corrections': typeof CorrectionsRoute
   '/desk': typeof DeskRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/firms': typeof FirmsRoute
+  '/forpropfirms': typeof ForpropfirmsRoute
+  '/help': typeof HelpRoute
+  '/methodology': typeof MethodologyRoute
   '/payouts': typeof PayoutsRoute
+  '/privacy': typeof PrivacyRoute
+  '/propfirms': typeof PropfirmsRoute
   '/rules': typeof RulesRoute
+  '/terms': typeof TermsRoute
+  '/tools': typeof ToolsRoute
   '/firm/$firmId': typeof FirmFirmIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/adminafec': typeof AdminafecRoute
   '/ask': typeof AskRoute
   '/compare': typeof CompareRoute
+  '/contact': typeof ContactRoute
+  '/corrections': typeof CorrectionsRoute
   '/desk': typeof DeskRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/firms': typeof FirmsRoute
+  '/forpropfirms': typeof ForpropfirmsRoute
+  '/help': typeof HelpRoute
+  '/methodology': typeof MethodologyRoute
   '/payouts': typeof PayoutsRoute
+  '/privacy': typeof PrivacyRoute
+  '/propfirms': typeof PropfirmsRoute
   '/rules': typeof RulesRoute
+  '/terms': typeof TermsRoute
+  '/tools': typeof ToolsRoute
   '/firm/$firmId': typeof FirmFirmIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/adminafec': typeof AdminafecRoute
   '/ask': typeof AskRoute
   '/compare': typeof CompareRoute
+  '/contact': typeof ContactRoute
+  '/corrections': typeof CorrectionsRoute
   '/desk': typeof DeskRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/firms': typeof FirmsRoute
+  '/forpropfirms': typeof ForpropfirmsRoute
+  '/help': typeof HelpRoute
+  '/methodology': typeof MethodologyRoute
   '/payouts': typeof PayoutsRoute
+  '/privacy': typeof PrivacyRoute
+  '/propfirms': typeof PropfirmsRoute
   '/rules': typeof RulesRoute
+  '/terms': typeof TermsRoute
+  '/tools': typeof ToolsRoute
   '/firm/$firmId': typeof FirmFirmIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/adminafec'
     | '/ask'
     | '/compare'
+    | '/contact'
+    | '/corrections'
     | '/desk'
+    | '/disclaimer'
     | '/firms'
+    | '/forpropfirms'
+    | '/help'
+    | '/methodology'
     | '/payouts'
+    | '/privacy'
+    | '/propfirms'
     | '/rules'
+    | '/terms'
+    | '/tools'
     | '/firm/$firmId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/adminafec'
     | '/ask'
     | '/compare'
+    | '/contact'
+    | '/corrections'
     | '/desk'
+    | '/disclaimer'
     | '/firms'
+    | '/forpropfirms'
+    | '/help'
+    | '/methodology'
     | '/payouts'
+    | '/privacy'
+    | '/propfirms'
     | '/rules'
+    | '/terms'
+    | '/tools'
     | '/firm/$firmId'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/adminafec'
     | '/ask'
     | '/compare'
+    | '/contact'
+    | '/corrections'
     | '/desk'
+    | '/disclaimer'
     | '/firms'
+    | '/forpropfirms'
+    | '/help'
+    | '/methodology'
     | '/payouts'
+    | '/privacy'
+    | '/propfirms'
     | '/rules'
+    | '/terms'
+    | '/tools'
     | '/firm/$firmId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AdminafecRoute: typeof AdminafecRoute
   AskRoute: typeof AskRoute
   CompareRoute: typeof CompareRoute
+  ContactRoute: typeof ContactRoute
+  CorrectionsRoute: typeof CorrectionsRoute
   DeskRoute: typeof DeskRoute
+  DisclaimerRoute: typeof DisclaimerRoute
   FirmsRoute: typeof FirmsRoute
+  ForpropfirmsRoute: typeof ForpropfirmsRoute
+  HelpRoute: typeof HelpRoute
+  MethodologyRoute: typeof MethodologyRoute
   PayoutsRoute: typeof PayoutsRoute
+  PrivacyRoute: typeof PrivacyRoute
+  PropfirmsRoute: typeof PropfirmsRoute
   RulesRoute: typeof RulesRoute
+  TermsRoute: typeof TermsRoute
+  ToolsRoute: typeof ToolsRoute
   FirmFirmIdRoute: typeof FirmFirmIdRoute
 }
 
@@ -141,6 +297,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/adminafec': {
+      id: '/adminafec'
+      path: '/adminafec'
+      fullPath: '/adminafec'
+      preLoaderRoute: typeof AdminafecRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ask': {
@@ -157,11 +327,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/corrections': {
+      id: '/corrections'
+      path: '/corrections'
+      fullPath: '/corrections'
+      preLoaderRoute: typeof CorrectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/desk': {
       id: '/desk'
       path: '/desk'
       fullPath: '/desk'
       preLoaderRoute: typeof DeskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/firms': {
@@ -171,6 +362,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FirmsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forpropfirms': {
+      id: '/forpropfirms'
+      path: '/forpropfirms'
+      fullPath: '/forpropfirms'
+      preLoaderRoute: typeof ForpropfirmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/payouts': {
       id: '/payouts'
       path: '/payouts'
@@ -178,11 +390,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PayoutsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/propfirms': {
+      id: '/propfirms'
+      path: '/propfirms'
+      fullPath: '/propfirms'
+      preLoaderRoute: typeof PropfirmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rules': {
       id: '/rules'
       path: '/rules'
       fullPath: '/rules'
       preLoaderRoute: typeof RulesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/firm/$firmId': {
@@ -197,12 +437,24 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AdminafecRoute: AdminafecRoute,
   AskRoute: AskRoute,
   CompareRoute: CompareRoute,
+  ContactRoute: ContactRoute,
+  CorrectionsRoute: CorrectionsRoute,
   DeskRoute: DeskRoute,
+  DisclaimerRoute: DisclaimerRoute,
   FirmsRoute: FirmsRoute,
+  ForpropfirmsRoute: ForpropfirmsRoute,
+  HelpRoute: HelpRoute,
+  MethodologyRoute: MethodologyRoute,
   PayoutsRoute: PayoutsRoute,
+  PrivacyRoute: PrivacyRoute,
+  PropfirmsRoute: PropfirmsRoute,
   RulesRoute: RulesRoute,
+  TermsRoute: TermsRoute,
+  ToolsRoute: ToolsRoute,
   FirmFirmIdRoute: FirmFirmIdRoute,
 }
 export const routeTree = rootRouteImport

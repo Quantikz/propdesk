@@ -54,17 +54,27 @@ export function ScatterPage({ children, className }: { children: ReactNode; clas
       },
       { threshold: 0.01, rootMargin: "80px 0px" },
     );
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    let failsafe = 0;
+    // Anything still hidden after a short beat is shown anyway, so content added later
+    // (or sitting outside the viewport sideways, like chip rows) never stays invisible.
+    const reveal = () => {
+      root.querySelectorAll<HTMLElement>(".pd-scatter:not(.pd-in)").forEach((el) => {
+        el.classList.add("pd-in");
+        io.unobserve(el);
+      });
+    };
     const mark = () => {
       const items = collect(root);
       items.forEach((el) => {
         arm(el);
-        if (!el.classList.contains("pd-in")) io.observe(el);
+        if (reduced) el.classList.add("pd-in");
+        else if (!el.classList.contains("pd-in")) io.observe(el);
       });
+      window.clearTimeout(failsafe);
+      failsafe = window.setTimeout(reveal, 400);
     };
     mark();
-    const failsafe = window.setTimeout(() => {
-      root.querySelectorAll<HTMLElement>(".pd-scatter:not(.pd-in)").forEach((el) => el.classList.add("pd-in"));
-    }, 400);
     const mo = new MutationObserver(() => mark());
     mo.observe(root, { childList: true, subtree: true });
     return () => {

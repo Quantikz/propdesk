@@ -1,6 +1,7 @@
 import { firmList, getFirm, orderFirmIds } from "./engine";
 import { catalogOverlay } from "./catalog-cache";
 import { firstPayout, plansLine, plansPack } from "./plans";
+import { TOP_FOREX_FAQ } from "./firms-forex-top";
 
 export type FaqItem = { q: string; a: string };
 
@@ -81,13 +82,25 @@ const PACKS: Record<string, FaqItem[]> = {
     { q: "Payouts?", a: "Frequent / on-demand after min days and profit. Split up to 90%+. Early caps on first payouts are common. KYC before payout." },
     { q: "News / EAs?", a: "News often allowed — still confirm. Restricted EA classes apply. Instant books watch copy trading closely." },
     { q: "Who is it for?", a: "Traders who will pay more upfront to skip a challenge and can live with stricter consistency. Not the same as a funded FTMO account." },
-  ],
+  ],  ...TOP_FOREX_FAQ,
 };
 
 export function faqItems(firmId: string): FaqItem[] {
   const over = catalogOverlay()?.faqs[firmId];
   if (over?.length) return over;
-  return PACKS[firmId] ?? PACKS.ftmo;
+  return PACKS[firmId] ?? genericFaq(firmId);
+}
+
+/** A firm with no written pack gets its own profile as FAQ, never another firm's. */
+function genericFaq(firmId: string): FaqItem[] {
+  const f = getFirm(firmId);
+  if (f.id !== firmId) return [];
+  return [
+    { q: "How does the program work?", a: `${f.models.join(", ")}. Platforms: ${f.platforms.join(", ")}.` },
+    { q: "Drawdown?", a: f.drawdown },
+    { q: "Payouts?", a: `${f.payoutCycle}. Split: ${f.profitSplit}. KYC: ${f.kyc}` },
+    { q: "News and EAs?", a: `News: ${f.news}. EAs: ${f.ea}` },
+  ];
 }
 
 export function faqPack(firmId: string): string {
@@ -126,6 +139,12 @@ const ALIASES: Record<string, string[]> = {
   fundednext: ["funded next"],
   the5ers: ["5ers", "the 5ers"],
   acg: ["alpha capital"],
+  aquafunded: ["aqua funded", "aquafunded.com"],
+  maven: ["maven trading", "maventrading"],
+  tradeifyfx: ["tradeify fx", "tradeify"],
+  toponetrader: ["top one trader", "top one", "toponetrader"],
+  cryptofundtrader: ["crypto fund trader", "cft", "cryptofundtrader"],
+  blueberryfunded: ["blueberry funded", "blueberry"],
 };
 
 export function firmsMentioned(text: string, currentId: string): string[] {
