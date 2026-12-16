@@ -2,6 +2,7 @@ import type { Sql } from "@/lib/db";
 import { faqItems } from "./faq";
 import { FIRST, PLANS } from "./plans";
 import { KB } from "./knowledge";
+import { MORE_FOREX_HELP_HOSTS } from "./firms-forex-more";
 import { TOP_FOREX_HELP_HOSTS } from "./firms-forex-top";
 import { PFM_FIRM, pjUrl } from "./payouts";
 import { orderFirmIds } from "./engine";
@@ -21,6 +22,7 @@ const HELP_HOSTS: Record<string, string[]> = {
   e8: ["e8markets.com", "www.e8markets.com"],
   instant: ["instantfunding.io", "www.instantfunding.io"],
   acg: ["alphacapitalgroup.uk", "www.alphacapitalgroup.uk"],  ...TOP_FOREX_HELP_HOSTS,
+  ...MORE_FOREX_HELP_HOSTS,
 };
 
 function portalHost(url: string) {

@@ -1,6 +1,7 @@
 import { firmList, getFirm, orderFirmIds } from "./engine";
 import { catalogOverlay } from "./catalog-cache";
 import { firstPayout, plansLine, plansPack } from "./plans";
+import { MORE_FOREX_ALIASES, MORE_FOREX_FAQ } from "./firms-forex-more";
 import { TOP_FOREX_FAQ } from "./firms-forex-top";
 
 export type FaqItem = { q: string; a: string };
@@ -83,6 +84,7 @@ const PACKS: Record<string, FaqItem[]> = {
     { q: "News / EAs?", a: "News often allowed — still confirm. Restricted EA classes apply. Instant books watch copy trading closely." },
     { q: "Who is it for?", a: "Traders who will pay more upfront to skip a challenge and can live with stricter consistency. Not the same as a funded FTMO account." },
   ],  ...TOP_FOREX_FAQ,
+  ...MORE_FOREX_FAQ,
 };
 
 export function faqItems(firmId: string): FaqItem[] {
@@ -145,6 +147,7 @@ const ALIASES: Record<string, string[]> = {
   toponetrader: ["top one trader", "top one", "toponetrader"],
   cryptofundtrader: ["crypto fund trader", "cft", "cryptofundtrader"],
   blueberryfunded: ["blueberry funded", "blueberry"],
+  ...MORE_FOREX_ALIASES,
 };
 
 export function firmsMentioned(text: string, currentId: string): string[] {

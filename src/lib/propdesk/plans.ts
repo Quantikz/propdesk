@@ -1,5 +1,6 @@
 import { getFirm } from "./engine";
 import { catalogOverlay } from "./catalog-cache";
+import { MORE_FOREX_AS_OF, MORE_FOREX_FIRST, MORE_FOREX_PLANS } from "./firms-forex-more";
 import { TOP_FOREX_AS_OF, TOP_FOREX_FIRST, TOP_FOREX_PLANS } from "./firms-forex-top";
 
 export type PlanKind = "1-step" | "2-step" | "instant" | "futures" | "scale";
@@ -25,9 +26,10 @@ export type FirstPayout = {
 export const RULES_AS_OF = "2026-09-21T12:00:00Z";
 
 /** Firms reviewed on a different date than RULES_AS_OF. */
-const RULES_AS_OF_BY_FIRM: Record<string, string> = Object.fromEntries(
-  Object.keys(TOP_FOREX_PLANS).map((id) => [id, TOP_FOREX_AS_OF]),
-);
+const RULES_AS_OF_BY_FIRM: Record<string, string> = Object.fromEntries([
+  ...Object.keys(TOP_FOREX_PLANS).map((id) => [id, TOP_FOREX_AS_OF]),
+  ...Object.keys(MORE_FOREX_PLANS).map((id) => [id, MORE_FOREX_AS_OF]),
+]);
 
 export function rulesAsOf(firmId: string): string {
   return RULES_AS_OF_BY_FIRM[firmId] ?? RULES_AS_OF;
@@ -75,6 +77,7 @@ export const PLANS: Record<string, Plan[]> = {
     { kind: "instant", name: "Instant funded", target: "Skip challenge", daily: "Tighter than 2-step", max: "Tighter than 2-step", note: "You pay to skip eval. Early payout caps are common." },
     { kind: "2-step", name: "Evaluation hybrid", target: "When offered", daily: "Plan card", max: "Plan card", note: "Only if that SKU is on your invoice." },
   ],  ...TOP_FOREX_PLANS,
+  ...MORE_FOREX_PLANS,
 };
 
 export const FIRST: Record<string, FirstPayout> = {
@@ -148,6 +151,7 @@ export const FIRST: Record<string, FirstPayout> = {
     news: "Often allowed — still confirm.",
     request: "Min days, min profit, consistency, KYC. First payout is often capped.",
   },  ...TOP_FOREX_FIRST,
+  ...MORE_FOREX_FIRST,
 };
 
 export function plansFor(firmId: string): Plan[] {
