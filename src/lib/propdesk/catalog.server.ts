@@ -130,6 +130,74 @@ async function ensureSeed(sql: Sql) {
   }
 }
 
+/**
+ * Packed firms whose rules were rewritten after they were first seeded. Each rev is
+ * copied into the catalog once, and only while the row still holds the old packed
+ * drawdown text, so an admin's own edit is never overwritten.
+ */
+const KB_REFRESH: Record<string, { rev: string; oldDrawdown: string }> = {
+  fundingpips: { rev: "2026-12-16", oldDrawdown: "Daily and max loss vary by step model" },
+};
+
+async function ensureRefresh(sql: Sql) {
+  const done = new Set(
+    (await sql<{ k: string }>`select firm_id || ':' || rev as k from refreshed_firms`).map((r) => r.k),
+  );
+  for (const [id, r] of Object.entries(KB_REFRESH)) {
+    if (done.has(`${id}:${r.rev}`)) continue;
+    // Claim the rev first so two cold starts don't both rewrite the rows.
+    const claimed = await sql<{ firm_id: string }>`
+      insert into refreshed_firms (firm_id, rev) values (${id}, ${r.rev})
+      on conflict (firm_id, rev) do nothing
+      returning firm_id
+    `;
+    if (!claimed.length) continue;
+    const f = KB.firms[id];
+    const rows = await sql<{ drawdown: string }>`select drawdown from firms where id = ${id}`;
+    if (!f || !rows.length || rows[0].drawdown !== r.oldDrawdown) continue;
+    try {
+      await sql`
+        update firms set
+          models = ${JSON.stringify(f.models)}, platforms = ${JSON.stringify(f.platforms)},
+          profit_split = ${f.profitSplit}, payout_cycle = ${f.payoutCycle},
+          payout_sla_days = ${f.payoutSlaDays}, max_account = ${f.maxAccount},
+          drawdown = ${f.drawdown}, consistency = ${f.consistency}, news = ${f.news},
+          ea = ${f.ea}, kyc = ${f.kyc}, notes = ${f.notes}
+        where id = ${id}
+      `;
+      const plans = PLANS[id] ?? [];
+      await sql`delete from plans where firm_id = ${id}`;
+      for (let p = 0; p < plans.length; p++) {
+        const pl = plans[p];
+        await sql`
+          insert into plans (firm_id, sort, kind, name, target, daily, max_dd, note)
+          values (${id}, ${p}, ${pl.kind}, ${pl.name}, ${pl.target}, ${pl.daily}, ${pl.max}, ${pl.note})
+        `;
+      }
+      const fp = FIRST[id];
+      if (fp) {
+        await sql`delete from first_payouts where firm_id = ${id}`;
+        await sql`
+          insert into first_payouts (firm_id, kyc, min_days, consistency, news, request)
+          values (${id}, ${fp.kyc}, ${fp.minDays}, ${fp.consistency}, ${fp.news}, ${fp.request})
+        `;
+      }
+      const faqs = faqItems(id);
+      await sql`delete from faqs where firm_id = ${id}`;
+      for (let q = 0; q < faqs.length; q++) {
+        await sql`
+          insert into faqs (firm_id, sort, question, answer)
+          values (${id}, ${q}, ${faqs[q].q}, ${faqs[q].a})
+        `;
+      }
+    } catch (err) {
+      // Let the next load try again.
+      await sql`delete from refreshed_firms where firm_id = ${id} and rev = ${r.rev}`;
+      throw err;
+    }
+  }
+}
+
 function packedCatalog(): CatalogPayload {
   const firms = orderFirmIds(Object.keys(KB.firms)).map((id) => KB.firms[id]);
   const faqs: Record<string, FaqItem[]> = {};
@@ -170,6 +238,7 @@ export async function loadDeskCatalog(): Promise<CatalogPayload> {
   const { getSql } = await import("@/lib/db");
   const sql = await getSql();
   await ensureSeed(sql);
+  await ensureRefresh(sql);
 
   const firmRows = await sql<{
     id: string;

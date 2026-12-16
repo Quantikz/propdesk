@@ -36,11 +36,11 @@ const PACKS: Record<string, FaqItem[]> = {
     { q: "Who is it for?", a: "Traders who want a long scaling path and can live with MT5 and program-specific risk rules. Not the cheapest instant book." },
   ],
   fundingpips: [
-    { q: "How does the program work?", a: "1-Step, 2-Step, and occasional Zero/instant-style products. Platforms include MT5, cTrader, Match-Trader, TradeLocker. 1-step and 2-step rules are not interchangeable." },
-    { q: "Drawdown?", a: "Daily and max loss vary by step model. Instant/zero-style books are usually tighter. Read the plan card for equity vs EOD." },
-    { q: "Consistency and payouts?", a: "Payout consistency rules appear on some types. Split often 80% base, scaling toward 90–100% on ranks. Weekly payouts on many plans; some advertised within 24 hours after approval. KYC before first payout." },
-    { q: "News / EAs?", a: "News is model-specific. EAs allowed with a banned-strategy list. Copy trading across accounts is a common freeze reason." },
-    { q: "Who is it for?", a: "Popular 1-step option. Good if you want simpler evaluation; watch consistency on payouts." },
+    { q: "How does the program work?", a: "2-Step Standard, Pro, Flex and Lite; 1-Step Flex, Lite and Labs; and Zero (instant). Platforms: MT5, cTrader and Match-Trader." },
+    { q: "Drawdown?", a: "Standard 5% daily, 10% static. Pro 3% and 6% static. 2-Step Flex 4% and 12%, 1-Step Flex 3% and 12%. Lite 1% and 2%. Zero 3% daily, 5% trailing equity." },
+    { q: "Payouts?", a: "You pick the cycle at checkout: weekly at 60%, bi-weekly at 80%, or on demand at 100% with a 35% consistency rule. Lite and Labs pay daily. Minimum 1% of the starting balance." },
+    { q: "News and EAs?", a: "Funded accounts can't place orders 5 minutes either side of high-impact news; on Zero it's 10 minutes and a hard breach. EAs must be your own, with proof. Copying only between your own FundingPips accounts." },
+    { q: "Weekend holding?", a: "Allowed in evaluation. Funded accounts close trades daily around 21:00 UTC unless you bought the Swing add-on. Zero can hold overnight but not over the weekend." },
   ],
   e8: [
     { q: "How does the program work?", a: "E8 Evaluation, E8 One, E8 Track. Platforms: MT5, Match-Trader, TradeLocker. Drawdown definition (balance vs equity vs EOD) is the #1 dispute — screenshot the dashboard definition." },

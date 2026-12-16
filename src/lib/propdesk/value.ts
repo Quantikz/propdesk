@@ -35,9 +35,9 @@ export const VALUE: Record<string, FirmValue> = {
     terms: "https://the5ers.com",
   },
   fundingpips: {
-    fee: "1-Step 100k often a few hundred before promo; 2-Step differs.",
-    reset: "Card / rank offer only.",
-    timeToFunded: "1-Step: one target. 2-Step: two phases.",
+    fee: "Example: 2-Step Standard 100K about $652 before promo (PropFirmMatch).",
+    reset: "Only if the live card offers one.",
+    timeToFunded: "1-Step one target, 2-Step two, Zero none.",
     terms: "https://fundingpips.com",
   },
   e8: {
