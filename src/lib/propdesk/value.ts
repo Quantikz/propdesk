@@ -1,4 +1,5 @@
 import { getFirm } from "./engine";
+import { MORE_FOREX_VALUE } from "./firms-forex-more";
 import { TOP_FOREX_VALUE } from "./firms-forex-top";
 
 export type FirmValue = {
@@ -69,6 +70,7 @@ export const VALUE: Record<string, FirmValue> = {
     timeToFunded: "Instant funded on purchase. First payout still needs days + consistency.",
     terms: "https://instantfunding.io",
   },  ...TOP_FOREX_VALUE,
+  ...MORE_FOREX_VALUE,
 };
 
 export function firmValue(id: string): FirmValue {

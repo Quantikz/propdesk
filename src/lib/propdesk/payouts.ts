@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { firmList } from "./engine";
+import { MORE_FOREX_PFM } from "./firms-forex-more";
 import { TOP_FOREX_PFM } from "./firms-forex-top";
 
 export const PJ_STATS = "https://payoutjunction.com/statistics";
@@ -20,6 +21,7 @@ export const PFM_FIRM: Record<string, string> = {
   ftmo: "https://propfirmmatch.com/payouts",
   apex: "https://propfirmmatch.com/payouts",
   topstep: "https://propfirmmatch.com/payouts",  ...TOP_FOREX_PFM,
+  ...MORE_FOREX_PFM,
 };
 
 export const PJ_SLUG: Record<string, string> = {
